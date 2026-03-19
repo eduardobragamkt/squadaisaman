@@ -1,0 +1,202 @@
+# ═══════════════════════════════════════════════════════════════════
+# Squad: Dev Squad
+# Domain: Software Development — Full Stack
+# Version: 1.0.0
+# Source: aiox-core framework (merged into xquads structure)
+# ═══════════════════════════════════════════════════════════════════
+
+squad:
+  name: dev-squad
+  display_name: "Dev Squad"
+  version: "1.0.0"
+  domain: "Software Development"
+  description: |
+    12 agentes cobrindo o ciclo completo de desenvolvimento de software:
+    planejamento, arquitetura, desenvolvimento, QA, DevOps e orquestração.
+    Suporta projetos greenfield e brownfield com workflows orquestrados.
+  keywords: [development, fullstack, agile, devops, qa, architecture, scrum, planning, stories, sprints]
+  entry_agent: aiox-master
+  created_at: "2026-03-11"
+
+tiers:
+  tier_0:
+    name: "Orchestration"
+    agents: [aiox-master]
+    purpose: "Ponto de entrada. Triagem, roteamento e orquestração geral."
+  tier_1_planning:
+    name: "Planning"
+    agents: [analyst, pm, po, architect]
+    purpose: "Análise de negócio, produto, requisitos e arquitetura técnica."
+  tier_1_execution:
+    name: "Execution"
+    agents: [dev, ux-design-expert, data-engineer]
+    purpose: "Desenvolvimento, design e engenharia de dados."
+  tier_1_quality:
+    name: "Quality & Delivery"
+    agents: [qa, devops, sm]
+    purpose: "Qualidade, CI/CD, pipelines e gestão de sprints."
+  tier_2:
+    name: "Meta"
+    agents: [squad-creator]
+    purpose: "Criação e configuração de novos squads."
+
+agents:
+  aiox-master:
+    file: agents/aiox-master.md
+    tier: 0
+    icon: "🧠"
+    focus: "Orquestração geral, roteamento, maestro do sistema"
+  analyst:
+    file: agents/analyst.md
+    tier: 1
+    icon: "🔎"
+    focus: "Análise de negócio, brainstorming, pesquisa"
+  architect:
+    file: agents/architect.md
+    tier: 1
+    icon: "🏛️"
+    focus: "Arquitetura técnica, ADRs, decisões de sistema"
+  data-engineer:
+    file: agents/data-engineer.md
+    tier: 1
+    icon: "🗄️"
+    focus: "Modelagem de dados, migrations, banco de dados"
+  dev:
+    file: agents/dev.md
+    tier: 1
+    icon: "💻"
+    focus: "Desenvolvimento full-stack, implementação de stories"
+  devops:
+    file: agents/devops.md
+    tier: 1
+    icon: "⚙️"
+    focus: "CI/CD, pipelines, infraestrutura, deploy"
+  pm:
+    file: agents/pm.md
+    tier: 1
+    icon: "📋"
+    focus: "Gestão de produto, roadmap, priorização"
+  po:
+    file: agents/po.md
+    tier: 1
+    icon: "📌"
+    focus: "Product Owner, backlog, acceptance criteria"
+  qa:
+    file: agents/qa.md
+    tier: 1
+    icon: "🧪"
+    focus: "QA, testes, quality gates, validação"
+  sm:
+    file: agents/sm.md
+    tier: 1
+    icon: "🏃"
+    focus: "Scrum Master, histórias detalhadas, sprints"
+  ux-design-expert:
+    file: agents/ux-design-expert.md
+    tier: 1
+    icon: "🎨"
+    focus: "UX/UI, design systems, componentes"
+  squad-creator:
+    file: agents/squad-creator.md
+    tier: 2
+    icon: "🛠️"
+    focus: "Criação de novos squads e agentes"
+
+handoffs:
+  aiox-master:
+    routes_to: [analyst, architect, dev, devops, pm, po, qa, sm, ux-design-expert, data-engineer, squad-creator]
+  analyst:
+    collaborates_with: [pm, architect]
+    escalates_to: [aiox-master]
+  architect:
+    collaborates_with: [dev, data-engineer]
+    escalates_to: [aiox-master]
+  dev:
+    collaborates_with: [qa, architect, ux-design-expert]
+    escalates_to: [sm]
+  sm:
+    collaborates_with: [po, dev, qa]
+    escalates_to: [aiox-master]
+  po:
+    collaborates_with: [pm, sm]
+    escalates_to: [aiox-master]
+  qa:
+    collaborates_with: [dev, devops]
+    escalates_to: [sm]
+  devops:
+    collaborates_with: [dev, qa]
+    escalates_to: [aiox-master]
+  ux-design-expert:
+    collaborates_with: [dev, architect]
+    escalates_to: [aiox-master]
+  data-engineer:
+    collaborates_with: [architect, dev]
+    escalates_to: [aiox-master]
+  pm:
+    collaborates_with: [po, analyst]
+    escalates_to: [aiox-master]
+  squad-creator:
+    escalates_to: [aiox-master]
+
+workflows:
+  greenfield-fullstack:
+    file: workflows/greenfield-fullstack.yaml
+    trigger: "*greenfield-fullstack"
+    description: "Projeto novo fullstack do zero"
+  greenfield-service:
+    file: workflows/greenfield-service.yaml
+    trigger: "*greenfield-service"
+    description: "Novo microserviço do zero"
+  greenfield-ui:
+    file: workflows/greenfield-ui.yaml
+    trigger: "*greenfield-ui"
+    description: "Nova interface do zero"
+  brownfield-fullstack:
+    file: workflows/brownfield-fullstack.yaml
+    trigger: "*brownfield-fullstack"
+    description: "Evolução de projeto existente fullstack"
+  brownfield-service:
+    file: workflows/brownfield-service.yaml
+    trigger: "*brownfield-service"
+    description: "Evolução de serviço existente"
+  brownfield-ui:
+    file: workflows/brownfield-ui.yaml
+    trigger: "*brownfield-ui"
+    description: "Evolução de UI existente"
+  development-cycle:
+    file: workflows/development-cycle.yaml
+    trigger: "*development-cycle"
+    description: "Ciclo completo de desenvolvimento por story"
+  story-development-cycle:
+    file: workflows/story-development-cycle.yaml
+    trigger: "*story-cycle"
+    description: "Ciclo de desenvolvimento focado em uma story"
+  qa-loop:
+    file: workflows/qa-loop.yaml
+    trigger: "*qa-loop"
+    description: "Loop de QA e validação de qualidade"
+  spec-pipeline:
+    file: workflows/spec-pipeline.yaml
+    trigger: "*spec-pipeline"
+    description: "Pipeline de especificação técnica"
+  epic-orchestration:
+    file: workflows/epic-orchestration.yaml
+    trigger: "*epic"
+    description: "Orquestração de épico completo"
+  brownfield-discovery:
+    file: workflows/brownfield-discovery.yaml
+    trigger: "*discovery"
+    description: "Discovery de projeto existente"
+  auto-worktree:
+    file: workflows/auto-worktree.yaml
+    trigger: "*auto-worktree"
+    description: "Gestão automática de git worktrees"
+  design-system-build-quality:
+    file: workflows/design-system-build-quality.yaml
+    trigger: "*design-quality"
+    description: "Build e qualidade de design system"
+
+settings:
+  activation:
+    prefix: "dev-squad"
+    example: "@dev-squad:dev"

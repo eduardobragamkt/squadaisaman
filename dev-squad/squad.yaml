@@ -1,0 +1,55 @@
+name: dev-squad
+version: "1.0.0"
+short-title: "Dev Squad"
+description: "12 agentes de desenvolvimento de software full-stack. Cobre o ciclo completo: planejamento, arquitetura, desenvolvimento, QA, DevOps e orquestração. Originado do aiox-core framework."
+author: "Synkra AIOX + aiox-core"
+license: MIT
+slashPrefix: "dev-squad"
+
+aios:
+  minVersion: "4.0.0"
+  type: squad
+
+tags:
+  - development
+  - software
+  - fullstack
+  - agile
+  - devops
+  - qa
+  - architecture
+  - scrum
+  - planning
+
+components:
+  agents:
+    - aiox-master.md
+    - analyst.md
+    - architect.md
+    - data-engineer.md
+    - dev.md
+    - devops.md
+    - pm.md
+    - po.md
+    - qa.md
+    - sm.md
+    - squad-creator.md
+    - ux-design-expert.md
+  workflows:
+    - auto-worktree.yaml
+    - brownfield-discovery.yaml
+    - brownfield-fullstack.yaml
+    - brownfield-service.yaml
+    - brownfield-ui.yaml
+    - design-system-build-quality.yaml
+    - development-cycle.yaml
+    - epic-orchestration.yaml
+    - greenfield-fullstack.yaml
+    - greenfield-service.yaml
+    - greenfield-ui.yaml
+    - qa-loop.yaml
+    - spec-pipeline.yaml
+    - story-development-cycle.yaml
+
+config:
+  extends: extend
